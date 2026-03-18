@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset='UTF-8'>
+    <title>Movies List</title>
+    <script src='https://cdn.tailwindcss.com'></script>
+</head>
+<body class='bg-gray-50 flex items-center justify-center min-h-screen'>
+    <div class='w-full max-w-4xl bg-white p-8 rounded-xl shadow-md'>
+        <div class='flex justify-between items-center mb-6'>
+            <h2 class='text-2xl font-bold'>Movies List</h2>
+            <a href='/movies/add' class='bg-indigo-600 text-white px-4 py-2 rounded-lg'>+ Thêm mới</a>
+        </div>
+        <table class='w-full text-left border-collapse'>
+            <thead>
+                <tr class='bg-gray-100'>
+                    <th class='py-3 px-4'>ID</th>
+                    <th class='py-3 px-4'>Tên</th>
+                    <th class='py-3 px-4'>Hình ảnh</th>
+                    <th class='py-3 px-4'>Đạo diễn</th>
+                    <th class='py-3 px-4'>Năm phát hành</th>
+                    <th class='py-3 px-4'>Giới hạn tuổi</th>
+                    <th class='py-3 px-4'>Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if(items && items.length > 0) { %>
+                    <% items.forEach(item => { %>
+                        <tr class='border-t'>
+                            <td class='py-3 px-4'><%= item.id %></td>
+                            <td class='py-3 px-4'><%= item.name %></td>
+                            <td class='py-3 px-4'>
+                                <% if(item.poster) { %><img src='<%= item.poster %>' class='h-16 rounded'>
+                                <% } else { %> Không có <% } %>
+                            </td>
+                            <td class='py-3 px-4'><%= item.director %></td>
+                            <td class='py-3 px-4'><%= item.releaseYear%></td>
+                            <td class='py-3 px-4'><%= item.rating %></td>
+                            <td class='py-3 px-4'>
+                                <a href='/movies/edit/<%= item.id %>' class='text-blue-600 mr-2'>Sửa</a>
+                                <form action='/movies/delete/<%= item.id %>' method='POST' style='display:inline;'>
+                                    <input type='hidden' name='name' value='<%= item.name %>'>
+                                    <button type='submit' class='text-red-600'>Xoá</button>
+                                </form>
+                            </td>
+                        </tr>
+                    <% }) %>
+                <% } else { %>
+                    <tr><td colspan='4' class='text-center py-4'>Chưa có dữ liệu</td></tr>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
